@@ -1,0 +1,133 @@
+@use './variables' as *;
+@use './mixins.scss' as *;
+
+// ============================================
+// MODALES — WAG Design System
+// ============================================
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050;
+  padding: 1rem;
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: $color-bg-card;
+  border-radius: $border-radius-xl;
+  width: 560px;
+  max-width: calc(100vw - 2rem);
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  @include box-shadow(4);
+}
+
+// Tamaños
+.modal.modal-sm  { width: 380px; }
+.modal.modal-md  { width: 520px; }
+.modal.modal-lg  { width: 820px; }
+
+// Secciones internas estándar
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem 1rem;
+  border-bottom: 1px solid $border-color;
+  position: sticky;
+  top: 0;
+  background: $color-bg-card;
+  z-index: 1;
+  border-radius: $border-radius-xl $border-radius-xl 0 0;
+
+  h2, h3 {
+    margin: 0;
+    font-size: $font-size-lg;
+    font-weight: 700;
+    color: $color-text-primary;
+  }
+}
+
+.modal-body {
+  padding: 1.25rem 1.5rem;
+  flex: 1;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem 1.25rem;
+  border-top: 1px solid $border-color;
+  background: $color-bg-subtle;
+  border-radius: 0 0 $border-radius-xl $border-radius-xl;
+}
+
+// La clase antigua para compatibilidad
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050;
+  padding: 1rem;
+}
+
+@include tablet {
+  .modal,
+  .modal.modal-sm,
+  .modal.modal-md,
+  .modal.modal-lg {
+    width: calc(100vw - 1.5rem);
+    max-width: calc(100vw - 1.5rem);
+  }
+
+  .modal-body {
+    padding: 1rem;
+  }
+
+  .modal-footer {
+    flex-wrap: wrap;
+    padding: 0.85rem 1rem;
+  }
+}
+
+@include mobile {
+  .modal-overlay,
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal,
+  .modal.modal-sm,
+  .modal.modal-md,
+  .modal.modal-lg {
+    width: 100%;
+    max-width: 100%;
+    max-height: 95vh;
+    border-radius: $border-radius-lg $border-radius-lg 0 0;
+  }
+
+  .modal-header {
+    border-radius: $border-radius-lg $border-radius-lg 0 0;
+  }
+
+  .modal-footer {
+    flex-direction: column-reverse;
+
+    button { width: 100%; }
+  }
+}

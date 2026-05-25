@@ -1,0 +1,70 @@
+// ============================================
+// VARIABLES GLOBALES — WAG Design System
+// ============================================
+
+// Colores principales
+$color-teal:        #82d8d8;
+$color-teal-dark:   #5fc5c5;
+$color-teal-light:  #9ce0db;
+$color-teal-pale:   #e8f8f8;
+
+// Paleta azul oscuro (tablas, cabeceras)
+$color-navy:        #164e63;
+$color-navy-mid:    #1d6179;
+$color-navy-light:  #1f8aa0;
+
+// Colores de acción
+$color-danger:      #e74c3c;
+$color-danger-dark: #c0392b;
+$color-success:     #27ae60;
+$color-warning:     #f39c12;
+$color-neutral:     #95a5a6;
+$color-neutral-dark:#7f8c8d;
+
+// Aliases usados en tablas y formularios
+$color-eliminar:       $color-danger;
+$color-eliminar-hover: $color-danger-dark;
+
+// Texto
+$color-text-primary: #1a2332;
+$color-text-muted:   #6b7280;
+$color-text-light:   #9ca3af;
+
+// Fondos
+$color-bg-app:      #1e1e1e;
+$color-bg-card:     #ffffff;
+$color-bg-subtle:   #f8fafc;
+$color-bg-hover:    #f0f4f8;
+
+// Espaciado
+$spacing-xs:  0.25rem;
+$spacing-sm:  0.5rem;
+$spacing-md:  1rem;
+$spacing-lg:  1.5rem;
+$spacing-xl:  2rem;
+
+// Bordes
+$border-radius-sm: 6px;
+$border-radius:    8px;
+$border-radius-lg: 12px;
+$border-radius-xl: 16px;
+$border-color:     #e2e8f0;
+
+// Sombras
+$shadow-sm:  0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.12);
+$shadow-md:  0 4px 12px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.08);
+$shadow-lg:  0 10px 25px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.08);
+$shadow-xl:  0 20px 60px rgba(0,0,0,0.15);
+
+// Tipografía
+$font-size-xs:  0.75rem;
+$font-size-sm:  0.875rem;
+$font-size-base: 0.9rem;
+$font-size-lg:  1.1rem;
+$font-size-xl:  1.25rem;
+
+// Breakpoints
+$bp-mobile:  480px;
+$bp-tablet:  768px;
+$bp-desktop: 1024px;
+$bp-wide:    1280px;

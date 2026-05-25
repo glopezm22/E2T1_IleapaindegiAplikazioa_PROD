@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\Administrador\\\\Documents\\\\E2T1_IleapaindegiAplikazioa\" -Force)",
+      "Bash(Select-Object Name, PSIsContainer)",
+      "Bash(Sort-Object PSIsContainer -Descending)",
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\Administrador\\\\Documents\\\\E2T1_IleapaindegiAplikazioa\\\\E2T1_Ileapaindegi_Backend\\\\app\\\\Http\" -Recurse | Where-Object {-not $_.PSIsContainer})"
+    ]
+  }
+}

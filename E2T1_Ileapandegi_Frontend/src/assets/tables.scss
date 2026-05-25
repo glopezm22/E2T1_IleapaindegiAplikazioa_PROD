@@ -1,0 +1,243 @@
+@use './variables' as *;
+
+// ============================================
+// TABLAS
+// ============================================
+
+.tabla-clientes,
+.inventario-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-top: 1rem;
+
+  thead {
+    background: linear-gradient(135deg, #164e63 0%, #1d6179 100%);
+    color: white;
+
+    th {
+      padding: 16px 12px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 3px solid $color-teal;
+    }
+  }
+
+  tbody {
+    tr {
+      transition: all 0.2s ease;
+      border-bottom: 1px solid #ddd;
+
+      &:nth-child(odd) {
+        background-color: #e8f1f5;
+      }
+
+      &:nth-child(even) {
+        background-color: #ffffff;
+      }
+
+      &:hover {
+        background-color: #d0e8f2 !important;
+        box-shadow: 0 2px 8px rgba(20, 78, 104, 0.15);
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+
+    td {
+      padding: 14px 12px;
+      color: #2c3e50;
+      font-size: 0.9rem;
+
+      &.empty {
+        text-align: center;
+        padding: 2rem;
+        font-style: italic;
+        color: #95a5a6;
+      }
+    }
+  }
+}
+
+// Botones de acción 
+.btn-tabla-edit,
+.btn-tabla-delete,
+.btn-tabla-assign,
+.btn-tabla-view {
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: white;
+  font-weight: 500;
+
+  i {
+    font-size: 1rem;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.btn-tabla-edit {
+  background-color: #1f8aa0;
+  
+  &:hover {
+    background-color: #176b7d;
+  }
+}
+
+.btn-tabla-delete {
+  background-color: $color-eliminar;
+  
+  &:hover {
+    background-color: $color-eliminar-hover;
+  }
+}
+
+.btn-tabla-assign {
+  background-color: #2e7d32;
+  
+  &:hover {
+    background-color: #1b5e20;
+  }
+}
+
+.btn-tabla-view {
+  background-color: #1f8aa0;
+  
+  &:hover {
+    background-color: #176b7d;
+  }
+}
+
+// Acciones tabla
+.acciones-tabla,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+// Stock bajo
+.lowStock {
+  color: $color-eliminar;
+  font-weight: 700;
+  background-color: #ffebee;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+// Descripción
+.description {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Checkbox 
+input[type="checkbox"] {
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+  accent-color: $color-teal;
+}
+
+// seleccionar cuadrados en el medio
+.columna-seleccionar {
+  text-align: center;
+  width: 100px;
+
+  input[type="checkbox"] {
+    display: block;
+    margin: 0 auto;
+  }
+}
+
+// Paginación
+.pagination {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+
+  button {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    background: linear-gradient(135deg, #164e63 0%, #1d6179 100%);
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background: $color-teal;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(130, 216, 216, 0.3);
+    }
+
+    &:disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+
+  span {
+    font-weight: 600;
+    color: #2c3e50;
+  }
+}
+
+.table-scroll {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tabla-clientes,
+  .inventario-table {
+    min-width: 640px;
+
+    thead th,
+    tbody td {
+      padding: 10px 8px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+  }
+
+  .acciones-tabla,
+  .actions {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}

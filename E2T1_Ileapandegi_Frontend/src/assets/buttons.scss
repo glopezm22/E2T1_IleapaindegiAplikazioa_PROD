@@ -1,0 +1,126 @@
+@use './variables' as *;
+@use './mixins.scss' as *;
+
+// ============================================
+// BOTONES — WAG Design System
+// ============================================
+
+// Base
+%btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: none;
+  border-radius: $border-radius;
+  padding: 0.55rem 1.25rem;
+  font-weight: 600;
+  font-size: $font-size-base;
+  font-family: inherit;
+  cursor: pointer;
+  @include transition(all, 0.2s);
+  white-space: nowrap;
+  line-height: 1.4;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+// Botones principales (guardar / editar)
+.btn-primary,
+.editar-btn,
+.guardar-btn {
+  @extend %btn-base;
+  background: linear-gradient(135deg, $color-teal 0%, $color-teal-dark 100%);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(130, 216, 216, 0.3);
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(130, 216, 216, 0.4);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// Botones añadir
+.btn-add,
+.btn-agregar {
+  @extend %btn-base;
+  background: linear-gradient(135deg, $color-teal-light 0%, $color-teal 100%);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(130, 216, 216, 0.25);
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(130, 216, 216, 0.35);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// Botones borrar
+.btn-delete,
+.btn-eliminar,
+.eliminar-btn {
+  @extend %btn-base;
+  background: linear-gradient(135deg, $color-danger 0%, $color-danger-dark 100%);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(231, 76, 60, 0.25);
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(231, 76, 60, 0.35);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// Botones cancelar
+.btn-cancel,
+.cerrar-btn-secondary {
+  @extend %btn-base;
+  background: #fff;
+  color: $color-text-muted;
+  border: 1.5px solid $border-color;
+
+  &:hover:not(:disabled) {
+    background: $color-bg-hover;
+    border-color: #c0c9d4;
+  }
+}
+
+// Botón cerrar (X)
+.cerrar-btn {
+  @include position(absolute, 10px, 12px, null, null);
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 6px;
+  background: #f1f3f5;
+  color: $color-text-muted;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  @include transition(background, 0.2s);
+
+  &:hover {
+    background: $color-danger;
+    color: #fff;
+  }
+}

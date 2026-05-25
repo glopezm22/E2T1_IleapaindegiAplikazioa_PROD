@@ -1,0 +1,86 @@
+@use './variables' as *;
+
+// ------------------
+// FLEX
+// ------------------
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex($direction: row, $justify: flex-start, $align: stretch, $wrap: nowrap) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  flex-wrap: $wrap;
+}
+
+// ------------------
+// RESPONSIVE
+// ------------------
+@mixin mobile {
+  @media (max-width: #{$bp-mobile}) { @content; }
+}
+
+@mixin tablet {
+  @media (max-width: #{$bp-tablet}) { @content; }
+}
+
+@mixin desktop {
+  @media (min-width: #{$bp-desktop}) { @content; }
+}
+
+// ------------------
+// POSICIONAMIENTO
+// ------------------
+@mixin absolute-full {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+@mixin position($position, $top: null, $right: null, $bottom: null, $left: null) {
+  position: $position;
+  @if $top    { top: $top; }
+  @if $right  { right: $right; }
+  @if $bottom { bottom: $bottom; }
+  @if $left   { left: $left; }
+}
+
+// ------------------
+// EFECTOS VISUALES
+// ------------------
+@mixin box-shadow($level: 1) {
+  @if      $level == 1 { box-shadow: $shadow-sm; }
+  @else if $level == 2 { box-shadow: $shadow-md; }
+  @else if $level == 3 { box-shadow: $shadow-lg; }
+  @else if $level == 4 { box-shadow: $shadow-xl; }
+  @else if $level == 5 { box-shadow: 0 25px 50px rgba(0,0,0,0.25); }
+}
+
+@mixin transition($properties: all, $duration: 0.2s, $timing: ease) {
+  transition: $properties $duration $timing;
+}
+
+// ------------------
+// TARJETAS
+// ------------------
+@mixin card($padding: $spacing-lg) {
+  background: $color-bg-card;
+  border-radius: $border-radius-lg;
+  padding: $padding;
+  @include box-shadow(2);
+}
+
+// ------------------
+// TRUNCAR TEXTO
+// ------------------
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
